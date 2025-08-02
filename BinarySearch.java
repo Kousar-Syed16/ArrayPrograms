@@ -1,0 +1,35 @@
+package com.codegnan.arrays;
+
+public class BinarySearch {
+
+    int binarySearch(int array[], int x, int low, int high) {
+        // Repeat until the pointers low and high meet each other
+        while (low <= high) {
+            int mid = low + (high - low) / 2;
+
+            if (x == array[mid])
+                return mid;
+
+            if (x > array[mid])
+                low = mid + 1;
+            else
+                high = mid - 1;
+        }
+
+        return -1;
+    }
+
+    public static void main(String args[]) {
+        BinarySearch ob = new BinarySearch();
+        int array[] = {3, 7, 9, 12, 45}; // Sorted array
+        int n = array.length;
+        int x = 12;
+
+        int result = ob.binarySearch(array, x, 0, n - 1);
+
+        if (result == -1)
+            System.out.println("Not found");
+        else
+            System.out.println("Element found at index: " + result);
+    }
+}
